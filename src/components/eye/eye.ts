@@ -3,24 +3,27 @@ import "./eye.css";
 export function eye() {
   let timeIn: ReturnType<typeof setTimeout>;
   let timeOut: ReturnType<typeof setTimeout>;
-  const eyeElement = document.querySelector(".eye");
+  const found = document.querySelector<HTMLElement>(".eye");
 
-  if (!eyeElement) {
+  if (!found) {
     return;
   }
 
-  eyeElement.addEventListener("mouseenter", closeEye);
-  eyeElement.addEventListener("mouseleave", openEye);
+  // Function declarations below are hoisted, so they would lose the narrowing above.
+  const element: HTMLElement = found;
+
+  element.addEventListener("mouseenter", closeEye);
+  element.addEventListener("mouseleave", openEye);
   openEye();
 
   function openEye() {
-    eyeElement.classList.remove("eye-closed");
+    element.classList.remove("eye-closed");
     startBlinking();
   }
 
   function closeEye() {
     stopBlinking();
-    eyeElement.classList.add("eye-closed");
+    element.classList.add("eye-closed");
   }
 
   function startBlinking(duration = 250, delay = random(5000, 10000)) {

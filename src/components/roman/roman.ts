@@ -1,4 +1,4 @@
-import lottie, { AnimationDirection } from "lottie-web";
+import lottie, { type AnimationDirection } from "lottie-web";
 import logo from "./J_logo.json";
 import "./roman.css";
 
@@ -7,7 +7,7 @@ export const render = () => {
     "<div class='roman-wrapper'><div class='roman roman-1'></div><div class='roman roman-2'></div><div class='roman roman-3'></div></div>";
 
   lottie.loadAnimation({
-    container: document.querySelector(".roman-1"),
+    container: document.querySelector(".roman-1")!,
     renderer: "svg",
     loop: true,
     autoplay: true,
@@ -15,7 +15,7 @@ export const render = () => {
   });
 
   const roman2 = lottie.loadAnimation({
-    container: document.querySelector(".roman-2"),
+    container: document.querySelector(".roman-2")!,
     renderer: "svg",
     loop: false,
     autoplay: true,
@@ -30,13 +30,13 @@ export const render = () => {
   });
 
   const roman3 = lottie.loadAnimation({
-    container: document.querySelector(".roman-3"),
+    container: document.querySelector(".roman-3")!,
     renderer: "svg",
     loop: true,
     autoplay: true,
     animationData: logo,
   });
-  const roman3El = document.querySelector(".roman-3");
+  const roman3El = document.querySelector(".roman-3")!;
   roman3El.addEventListener("mouseenter", () => roman3.pause());
   roman3El.addEventListener("mouseleave", () => roman3.play());
 };
