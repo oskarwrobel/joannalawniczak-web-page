@@ -2,13 +2,15 @@
   "compilerOptions": {
     "module": "es6",
     "target": "es6",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "allowJs": true,
+    "strict": false,
     "noImplicitAny": true,
     "sourceMap": true,
     "allowSyntheticDefaultImports": true,
     "esModuleInterop": true,
+    "types": ["vite/client"],
     "lib": ["es6", "dom", "es2017"],
     "skipLibCheck": true
   }

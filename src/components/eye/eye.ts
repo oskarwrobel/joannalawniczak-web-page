@@ -1,5 +1,3 @@
-/* eslint-env browser */
-
 import "./eye.css";
 
 export function eye() {

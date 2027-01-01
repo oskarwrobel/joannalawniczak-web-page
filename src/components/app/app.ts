@@ -1,4 +1,3 @@
-import "./analytics";
 import "./app.css";
 
 import { render } from "../roman/roman";
